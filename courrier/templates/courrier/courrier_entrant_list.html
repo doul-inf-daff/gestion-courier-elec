@@ -4,32 +4,63 @@
 {% block title %}Courrier Entrant{% endblock %}
 
 {% block content %}
-<h1>Liste des Courriers Entrants</h1>
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <h1>📨 Courriers Entrants</h1>
+    <a href="/admin/courrier/courrier_entrant/add/" class="btn">➕ Nouveau courrier</a>
+</div>
 
-<table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
-    <thead>
-        <tr style="background: #f4f4f4;">
-            <th style="border: 1px solid #ddd; padding: 10px; text-align: left;">N° Enregistrement</th>
-            <th style="border: 1px solid #ddd; padding: 10px; text-align: left;">Date Réception</th>
-            <th style="border: 1px solid #ddd; padding: 10px; text-align: left;">Expéditeur</th>
-            <th style="border: 1px solid #ddd; padding: 10px; text-align: left;">Objet</th>
-            <th style="border: 1px solid #ddd; padding: 10px; text-align: left;">Statut</th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for courrier in courriers %}
-        <tr>
-            <td style="border: 1px solid #ddd; padding: 10px;">{{ courrier.numero_enregistrement }}</td>
-            <td style="border: 1px solid #ddd; padding: 10px;">{{ courrier.date_reception }}</td>
-            <td style="border: 1px solid #ddd; padding: 10px;">{{ courrier.expediteur }}</td>
-            <td style="border: 1px solid #ddd; padding: 10px;">{{ courrier.objet }}</td>
-            <td style="border: 1px solid #ddd; padding: 10px;">{{ courrier.statut }}</td>
-        </tr>
-        {% empty %}
-        <tr>
-            <td colspan="5" style="border: 1px solid #ddd; padding: 10px; text-align: center;">Aucun courrier entrant trouvé.</td>
-        </tr>
-        {% endfor %}
-    </tbody>
-</table>
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>📄 N° Enregistrement</th>
+                <th>📅 Date Réception</th>
+                <th>👤 Expéditeur</th>
+                <th>📝 Objet</th>
+                <th>🏷️ Type</th>
+                <th>📊 Statut</th>
+                <th>⚡ Priorité</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for courrier in courriers %}
+            <tr>
+                <td><strong>{{ courrier.numero_enregistrement }}</strong></td>
+                <td>{{ courrier.date_reception|date:"d/m/Y" }}</td>
+                <td>{{ courrier.expediteur }}</td>
+                <td>{{ courrier.objet|truncatechars:50 }}</td>
+                <td>
+                    <span style="background: #e3f2fd; color: #1976d2; padding: 0.3rem 0.6rem; border-radius: 6px; font-size: 0.85rem;">
+                        {{ courrier.type_courrier }}
+                    </span>
+                </td>
+                <td>
+                    <span style="background: #e8f5e8; color: #2e7d32; padding: 0.3rem 0.6rem; border-radius: 6px; font-size: 0.85rem;">
+                        {{ courrier.statut }}
+                    </span>
+                </td>
+                <td>
+                    <span style="background: #fff3e0; color: #f57c00; padding: 0.3rem 0.6rem; border-radius: 6px; font-size: 0.85rem;">
+                        {{ courrier.priorite }}
+                    </span>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="7" class="empty-state">
+                    <div style="font-size: 3rem; margin-bottom: 1rem;">📭</div>
+                    <strong>Aucun courrier entrant trouvé</strong><br>
+                    <small>Commencez par ajouter votre premier courrier</small>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% if courriers %}
+<div style="margin-top: 1rem; text-align: center; color: #666;">
+    <small>Total: {{ courriers|length }} courrier{{ courriers|length|pluralize }}</small>
+</div>
+{% endif %}
 {% endblock %}
