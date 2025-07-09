@@ -1,3 +1,4 @@
+# Updated models to support multiple file attachments for courrier system
 from django.db import models
 from django.contrib.auth.models import AbstractUser
 
@@ -24,6 +25,13 @@ class TypeCourrier(models.Model):
     def __str__(self):
         return self.nom
 
+class PieceJointe(models.Model):
+    fichier = models.FileField(upload_to='courrier/pieces_jointes/')
+    nom = models.CharField(max_length=255, blank=True)  # Optional: Store original filename
+
+    def __str__(self):
+        return self.nom or self.fichier.name
+
 class CourrierEntrant(models.Model):
     numero_enregistrement = models.CharField(max_length=50)
     date_reception = models.DateField()
@@ -35,7 +43,7 @@ class CourrierEntrant(models.Model):
     statut = models.CharField(max_length=20)
     priorite = models.CharField(max_length=10)
     reference_anterieure = models.CharField(max_length=255)
-    pieces_jointes = models.FileField(upload_to='courrier/pieces_jointes/', blank=True, null=True)
+    pieces_jointes = models.ManyToManyField(PieceJointe, blank=True)
     cree_par = models.ForeignKey(Utilisateur, on_delete=models.CASCADE)
     date_creation = models.DateTimeField(auto_now_add=True)
 
@@ -51,7 +59,7 @@ class CourrierSortant(models.Model):
     type_courrier = models.ForeignKey(TypeCourrier, on_delete=models.CASCADE)
     statut = models.CharField(max_length=20)
     reference_anterieure = models.CharField(max_length=255)
-    pieces_jointes = models.FileField(upload_to='courrier/pieces_jointes/', blank=True, null=True)
+    pieces_jointes = models.ManyToManyField(PieceJointe, blank=True)
     cree_par = models.ForeignKey(Utilisateur, on_delete=models.CASCADE)
     date_creation = models.DateTimeField(auto_now_add=True)
 

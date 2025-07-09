@@ -31,7 +31,11 @@ class CourrierEntrantForm(forms.ModelForm):
                 ('Urgente', 'Urgente'),
             ]),
             'reference_anterieure': forms.TextInput(attrs={'class': 'form-control'}),
-            'pieces_jointes': forms.FileInput(attrs={'class': 'form-control', 'accept': '.pdf,.doc,.docx,.jpg,.jpeg,.png'}),
+            'pieces_jointes': forms.ClearableFileInput(attrs={
+                'class': 'form-control', 
+                'accept': '.pdf,.doc,.docx,.jpg,.jpeg,.png',
+                'multiple': True
+            }),
         }
 
 class CourrierSortantForm(forms.ModelForm):
@@ -57,5 +61,9 @@ class CourrierSortantForm(forms.ModelForm):
                 ('Archivé', 'Archivé'),
             ]),
             'reference_anterieure': forms.TextInput(attrs={'class': 'form-control'}),
-            'pieces_jointes': forms.FileInput(attrs={'class': 'form-control', 'accept': '.pdf,.doc,.docx,.jpg,.jpeg,.png'}),
+            'pieces_jointes': forms.ClearableFileInput(attrs={
+                'class': 'form-control', 
+                'accept': '.pdf,.doc,.docx,.jpg,.jpeg,.png',
+                'multiple': True
+            }),
         }

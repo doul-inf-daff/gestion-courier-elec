@@ -134,10 +134,29 @@
         </div>
 
         <div class="form-group">
-            <label class="form-label" for="{{ form.pieces_jointes.id_for_label }}">
-                📎 Pièces jointes
+            <label class="form-label" for="{{ form.files.id_for_label }}">
+                📎 Pièces jointes (Sélectionnez plusieurs fichiers)
             </label>
-            {{ form.pieces_jointes }}
+            {{ form.files }}
+            <small style="color: #666; display: block; margin-top: 0.5rem;">
+                Formats acceptés: PDF, DOC, DOCX, JPG, JPEG, PNG. Vous pouvez sélectionner plusieurs fichiers.
+            </small>
+            
+            {% if courrier and courrier.pieces_jointes.exists %}
+            <div style="margin-top: 1rem; padding: 1rem; background: #f8f9fa; border-radius: 8px;">
+                <strong>📁 Fichiers actuels :</strong>
+                <ul style="margin: 0.5rem 0 0 1rem;">
+                    {% for piece in courrier.pieces_jointes.all %}
+                    <li>
+                        <a href="{{ piece.fichier.url }}" target="_blank" style="color: #667eea; text-decoration: none;">
+                            {{ piece.nom_original }}
+                        </a>
+                        <small style="color: #666;">({{ piece.taille|filesizeformat }})</small>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
         </div>
     </div>
 

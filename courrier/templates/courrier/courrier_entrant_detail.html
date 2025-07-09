@@ -79,13 +79,20 @@
 
     {% if courrier.pieces_jointes %}
     <div class="info-item">
-        <strong>📎 Pièces jointes:</strong> 
-        {% if courrier.pieces_jointes %}
-            <a href="{{ courrier.pieces_jointes.url }}" target="_blank" class="btn" style="padding: 0.3rem 0.8rem; font-size: 0.8rem;">
-                📁 Télécharger {{ courrier.pieces_jointes.name|slice:":30" }}
-            </a>
+        <strong>📎 Pièces jointes:</strong>
+        {% if courrier.pieces_jointes.exists %}
+            <div style="margin-top: 0.5rem;">
+                {% for piece in courrier.pieces_jointes.all %}
+                    <div style="margin: 0.3rem 0; padding: 0.5rem; background: #f8f9fa; border-radius: 6px; display: inline-block; margin-right: 0.5rem;">
+                        <a href="{{ piece.fichier.url }}" target="_blank" style="color: #667eea; text-decoration: none; font-weight: 500;">
+                            📄 {{ piece.nom_original }}
+                        </a>
+                        <small style="color: #666; margin-left: 0.5rem;">({{ piece.taille|filesizeformat }})</small>
+                    </div>
+                {% endfor %}
+            </div>
         {% else %}
-            Aucune
+            <span style="color: #666;">Aucune pièce jointe</span>
         {% endif %}
     </div>
     {% endif %}
