@@ -1,0 +1,143 @@
+
+{% extends 'courrier/base.html' %}
+
+{% block title %}{{ courrier.numero_enregistrement }}{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <h1>📨 {{ courrier.numero_enregistrement }}</h1>
+    <div style="display: flex; gap: 1rem;">
+        <a href="{% url 'courrier:courrier_entrant_update' courrier.pk %}" class="btn" style="background: #ffc107; color: #212529;">
+            ✏️ Modifier
+        </a>
+        <a href="{% url 'courrier:courrier_entrant_list' %}" class="btn" style="background: #6c757d;">
+            ← Retour à la liste
+        </a>
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+    <div class="info-card">
+        <h3 style="color: #667eea; margin-bottom: 1rem;">📋 Informations générales</h3>
+        <div class="info-item">
+            <strong>📅 Date de réception:</strong>
+            <span>{{ courrier.date_reception|date:"d/m/Y" }}</span>
+        </div>
+        <div class="info-item">
+            <strong>👤 Expéditeur:</strong>
+            <span>{{ courrier.expediteur }}</span>
+        </div>
+        <div class="info-item">
+            <strong>📧 Contact expéditeur:</strong>
+            <span>{{ courrier.contact_expediteur|default:"Non spécifié" }}</span>
+        </div>
+        <div class="info-item">
+            <strong>🏢 Destinataire interne:</strong>
+            <span>{{ courrier.destinataire_interne }}</span>
+        </div>
+    </div>
+
+    <div class="info-card">
+        <h3 style="color: #667eea; margin-bottom: 1rem;">📊 Statut et classification</h3>
+        <div class="info-item">
+            <strong>🏷️ Type:</strong>
+            <span class="badge badge-type">{{ courrier.type_courrier }}</span>
+        </div>
+        <div class="info-item">
+            <strong>📊 Statut:</strong>
+            <span class="badge badge-status">{{ courrier.statut }}</span>
+        </div>
+        <div class="info-item">
+            <strong>⚡ Priorité:</strong>
+            <span class="badge badge-priority">{{ courrier.priorite }}</span>
+        </div>
+        <div class="info-item">
+            <strong>👤 Créé par:</strong>
+            <span>{{ courrier.cree_par.nom }}</span>
+        </div>
+        <div class="info-item">
+            <strong>📅 Date de création:</strong>
+            <span>{{ courrier.date_creation|date:"d/m/Y H:i" }}</span>
+        </div>
+    </div>
+</div>
+
+<div class="info-card">
+    <h3 style="color: #667eea; margin-bottom: 1rem;">📝 Détails du courrier</h3>
+    <div class="info-item">
+        <strong>📝 Objet:</strong>
+        <div style="margin-top: 0.5rem; padding: 1rem; background: #f8f9fa; border-radius: 8px;">
+            {{ courrier.objet }}
+        </div>
+    </div>
+    
+    {% if courrier.reference_anterieure %}
+    <div class="info-item">
+        <strong>🔗 Référence antérieure:</strong>
+        <span>{{ courrier.reference_anterieure }}</span>
+    </div>
+    {% endif %}
+    
+    {% if courrier.pieces_jointes %}
+    <div class="info-item">
+        <strong>📎 Pièces jointes:</strong>
+        <span>{{ courrier.pieces_jointes }}</span>
+    </div>
+    {% endif %}
+</div>
+
+<style>
+    .info-card {
+        background: rgba(255, 255, 255, 0.8);
+        padding: 1.5rem;
+        border-radius: 15px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    
+    .info-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.75rem 0;
+        border-bottom: 1px solid #f0f0f0;
+    }
+    
+    .info-item:last-child {
+        border-bottom: none;
+    }
+    
+    .badge {
+        padding: 0.3rem 0.6rem;
+        border-radius: 6px;
+        font-size: 0.85rem;
+        font-weight: 500;
+    }
+    
+    .badge-type {
+        background: #e3f2fd;
+        color: #1976d2;
+    }
+    
+    .badge-status {
+        background: #e8f5e8;
+        color: #2e7d32;
+    }
+    
+    .badge-priority {
+        background: #fff3e0;
+        color: #f57c00;
+    }
+    
+    @media (max-width: 768px) {
+        div[style*="grid-template-columns: 1fr 1fr"] {
+            grid-template-columns: 1fr;
+        }
+        
+        .info-item {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+    }
+</style>
+{% endblock %}

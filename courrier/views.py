@@ -1,15 +1,88 @@
 
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404, redirect
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 from django.http import HttpResponse
 from .models import CourrierEntrant, CourrierSortant
+from .forms import CourrierEntrantForm, CourrierSortantForm
 
 def index(request):
     return render(request, 'courrier/index.html')
 
 def courrier_entrant_list(request):
-    courriers = CourrierEntrant.objects.all()
+    courriers = CourrierEntrant.objects.all().order_by('-date_creation')
     return render(request, 'courrier/courrier_entrant_list.html', {'courriers': courriers})
 
 def courrier_sortant_list(request):
-    courriers = CourrierSortant.objects.all()
+    courriers = CourrierSortant.objects.all().order_by('-date_creation')
     return render(request, 'courrier/courrier_sortant_list.html', {'courriers': courriers})
+
+def courrier_entrant_detail(request, pk):
+    courrier = get_object_or_404(CourrierEntrant, pk=pk)
+    return render(request, 'courrier/courrier_entrant_detail.html', {'courrier': courrier})
+
+def courrier_sortant_detail(request, pk):
+    courrier = get_object_or_404(CourrierSortant, pk=pk)
+    return render(request, 'courrier/courrier_sortant_detail.html', {'courrier': courrier})
+
+@login_required
+def courrier_entrant_create(request):
+    if request.method == 'POST':
+        form = CourrierEntrantForm(request.POST)
+        if form.is_valid():
+            courrier = form.save(commit=False)
+            courrier.cree_par = request.user
+            courrier.save()
+            messages.success(request, 'Courrier entrant créé avec succès!')
+            return redirect('courrier:courrier_entrant_detail', pk=courrier.pk)
+    else:
+        form = CourrierEntrantForm()
+    return render(request, 'courrier/courrier_entrant_form.html', {'form': form, 'action': 'Créer'})
+
+@login_required
+def courrier_entrant_update(request, pk):
+    courrier = get_object_or_404(CourrierEntrant, pk=pk)
+    if request.method == 'POST':
+        form = CourrierEntrantForm(request.POST, instance=courrier)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Courrier entrant mis à jour avec succès!')
+            return redirect('courrier:courrier_entrant_detail', pk=courrier.pk)
+    else:
+        form = CourrierEntrantForm(instance=courrier)
+    return render(request, 'courrier/courrier_entrant_form.html', {
+        'form': form, 
+        'courrier': courrier, 
+        'action': 'Modifier'
+    })
+
+@login_required
+def courrier_sortant_create(request):
+    if request.method == 'POST':
+        form = CourrierSortantForm(request.POST)
+        if form.is_valid():
+            courrier = form.save(commit=False)
+            courrier.cree_par = request.user
+            courrier.save()
+            messages.success(request, 'Courrier sortant créé avec succès!')
+            return redirect('courrier:courrier_sortant_detail', pk=courrier.pk)
+    else:
+        form = CourrierSortantForm()
+    return render(request, 'courrier/courrier_sortant_form.html', {'form': form, 'action': 'Créer'})
+
+@login_required
+def courrier_sortant_update(request, pk):
+    courrier = get_object_or_404(CourrierSortant, pk=pk)
+    if request.method == 'POST':
+        form = CourrierSortantForm(request.POST, instance=courrier)
+        if form.is_valid():
+            form.save()
+            messages.success(request, 'Courrier sortant mis à jour avec succès!')
+            return redirect('courrier:courrier_sortant_detail', pk=courrier.pk)
+    else:
+        form = CourrierSortantForm(instance=courrier)
+    return render(request, 'courrier/courrier_sortant_form.html', {
+        'form': form, 
+        'courrier': courrier, 
+        'action': 'Modifier'
+    })

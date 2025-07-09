@@ -6,7 +6,7 @@
 {% block content %}
 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
     <h1>📨 Courriers Entrants</h1>
-    <a href="/admin/courrier/courrier_entrant/add/" class="btn">➕ Nouveau courrier</a>
+    <a href="{% url 'courrier:courrier_entrant_create' %}" class="btn">➕ Nouveau courrier</a>
 </div>
 
 <div class="table-container">
@@ -20,12 +20,13 @@
                 <th>🏷️ Type</th>
                 <th>📊 Statut</th>
                 <th>⚡ Priorité</th>
+                <th>🔧 Actions</th>
             </tr>
         </thead>
         <tbody>
             {% for courrier in courriers %}
             <tr>
-                <td><strong>{{ courrier.numero_enregistrement }}</strong></td>
+                <td><strong><a href="{% url 'courrier:courrier_entrant_detail' courrier.pk %}" style="color: #667eea; text-decoration: none;">{{ courrier.numero_enregistrement }}</a></strong></td>
                 <td>{{ courrier.date_reception|date:"d/m/Y" }}</td>
                 <td>{{ courrier.expediteur }}</td>
                 <td>{{ courrier.objet|truncatechars:50 }}</td>
@@ -44,10 +45,16 @@
                         {{ courrier.priorite }}
                     </span>
                 </td>
+                <td>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <a href="{% url 'courrier:courrier_entrant_detail' courrier.pk %}" style="background: #17a2b8; color: white; padding: 0.3rem 0.6rem; border-radius: 4px; text-decoration: none; font-size: 0.8rem;">👁️ Voir</a>
+                        <a href="{% url 'courrier:courrier_entrant_update' courrier.pk %}" style="background: #ffc107; color: #212529; padding: 0.3rem 0.6rem; border-radius: 4px; text-decoration: none; font-size: 0.8rem;">✏️ Modifier</a>
+                    </div>
+                </td>
             </tr>
             {% empty %}
             <tr>
-                <td colspan="7" class="empty-state">
+                <td colspan="8" class="empty-state">
                     <div style="font-size: 3rem; margin-bottom: 1rem;">📭</div>
                     <strong>Aucun courrier entrant trouvé</strong><br>
                     <small>Commencez par ajouter votre premier courrier</small>

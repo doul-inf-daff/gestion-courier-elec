@@ -1,0 +1,164 @@
+
+{% extends 'courrier/base.html' %}
+
+{% block title %}{{ action }} Courrier Sortant{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <h1>📤 {{ action }} Courrier Sortant</h1>
+    <a href="{% url 'courrier:courrier_sortant_list' %}" class="btn" style="background: #6c757d;">
+        ← Retour à la liste
+    </a>
+</div>
+
+<style>
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+    
+    .form-label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 600;
+        color: #333;
+    }
+    
+    .form-control {
+        width: 100%;
+        padding: 0.75rem;
+        border: 2px solid #e1e5e9;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: border-color 0.3s ease;
+    }
+    
+    .form-control:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+    
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+    
+    .btn-submit {
+        background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        color: white;
+        padding: 0.75rem 2rem;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+    }
+    
+    @media (max-width: 768px) {
+        .form-row {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<form method="post">
+    {% csrf_token %}
+    
+    <div class="form-row">
+        <div class="form-group">
+            <label class="form-label" for="{{ form.numero_enregistrement.id_for_label }}">
+                📄 Numéro d'enregistrement *
+            </label>
+            {{ form.numero_enregistrement }}
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label" for="{{ form.date_envoi.id_for_label }}">
+                📅 Date d'envoi *
+            </label>
+            {{ form.date_envoi }}
+        </div>
+    </div>
+    
+    <div class="form-row">
+        <div class="form-group">
+            <label class="form-label" for="{{ form.destinataire.id_for_label }}">
+                👤 Destinataire *
+            </label>
+            {{ form.destinataire }}
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label" for="{{ form.contact_destinataire.id_for_label }}">
+                📧 Contact destinataire
+            </label>
+            {{ form.contact_destinataire }}
+        </div>
+    </div>
+    
+    <div class="form-group">
+        <label class="form-label" for="{{ form.objet.id_for_label }}">
+            📝 Objet *
+        </label>
+        {{ form.objet }}
+    </div>
+    
+    <div class="form-row">
+        <div class="form-group">
+            <label class="form-label" for="{{ form.type_courrier.id_for_label }}">
+                🏷️ Type de courrier *
+            </label>
+            {{ form.type_courrier }}
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label" for="{{ form.statut.id_for_label }}">
+                📊 Statut *
+            </label>
+            {{ form.statut }}
+        </div>
+    </div>
+    
+    <div class="form-row">
+        <div class="form-group">
+            <label class="form-label" for="{{ form.reference_anterieure.id_for_label }}">
+                🔗 Référence antérieure
+            </label>
+            {{ form.reference_anterieure }}
+        </div>
+        
+        <div class="form-group">
+            <label class="form-label" for="{{ form.pieces_jointes.id_for_label }}">
+                📎 Pièces jointes
+            </label>
+            {{ form.pieces_jointes }}
+        </div>
+    </div>
+    
+    <div style="margin-top: 2rem; text-align: center;">
+        <button type="submit" class="btn-submit">
+            {% if action == 'Créer' %}✅ Créer le courrier{% else %}💾 Sauvegarder les modifications{% endif %}
+        </button>
+    </div>
+</form>
+
+{% if form.errors %}
+    <div style="margin-top: 1rem; padding: 1rem; background: #f8d7da; color: #721c24; border-radius: 8px;">
+        <strong>⚠️ Erreurs dans le formulaire :</strong>
+        <ul style="margin: 0.5rem 0 0 1rem;">
+            {% for field, errors in form.errors.items %}
+                {% for error in errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            {% endfor %}
+        </ul>
+    </div>
+{% endif %}
+{% endblock %}
