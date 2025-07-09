@@ -2,13 +2,21 @@ from django import forms
 from .models import CourrierEntrant, CourrierSortant, TypeCourrier
 
 class CourrierEntrantForm(forms.ModelForm):
+    files = forms.FileField(
+        widget=forms.ClearableFileInput(attrs={
+            'class': 'form-control-file',
+            'multiple': True
+        }),
+        required=False,
+        help_text='Sélectionnez un ou plusieurs fichiers'
+    )
+
     class Meta:
         model = CourrierEntrant
         fields = [
             'numero_enregistrement', 'date_reception', 'expediteur', 
             'contact_expediteur', 'destinataire_interne', 'objet',
             'type_courrier', 'statut', 'priorite', 'reference_anterieure',
-            'pieces_jointes'
         ]
         widgets = {
             'date_reception': forms.DateInput(attrs={'type': 'date', 'class': 'form-control'}),
@@ -31,20 +39,24 @@ class CourrierEntrantForm(forms.ModelForm):
                 ('Urgente', 'Urgente'),
             ]),
             'reference_anterieure': forms.TextInput(attrs={'class': 'form-control'}),
-            'pieces_jointes': forms.ClearableFileInput(attrs={
-                'class': 'form-control', 
-                'accept': '.pdf,.doc,.docx,.jpg,.jpeg,.png',
-                'multiple': True
-            }),
         }
 
 class CourrierSortantForm(forms.ModelForm):
+    files = forms.FileField(
+        widget=forms.ClearableFileInput(attrs={
+            'class': 'form-control-file',
+            'multiple': True
+        }),
+        required=False,
+        help_text='Sélectionnez un ou plusieurs fichiers'
+    )
+
     class Meta:
         model = CourrierSortant
         fields = [
             'numero_enregistrement', 'date_envoi', 'destinataire',
             'contact_destinataire', 'objet', 'type_courrier', 'statut',
-            'reference_anterieure', 'pieces_jointes'
+            'reference_anterieure',
         ]
         widgets = {
             'date_envoi': forms.DateInput(attrs={'type': 'date', 'class': 'form-control'}),
@@ -61,9 +73,4 @@ class CourrierSortantForm(forms.ModelForm):
                 ('Archivé', 'Archivé'),
             ]),
             'reference_anterieure': forms.TextInput(attrs={'class': 'form-control'}),
-            'pieces_jointes': forms.ClearableFileInput(attrs={
-                'class': 'form-control', 
-                'accept': '.pdf,.doc,.docx,.jpg,.jpeg,.png',
-                'multiple': True
-            }),
         }
