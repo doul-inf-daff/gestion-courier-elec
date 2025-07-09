@@ -28,9 +28,12 @@ class TypeCourrier(models.Model):
 class PieceJointe(models.Model):
     fichier = models.FileField(upload_to='courrier/pieces_jointes/')
     nom = models.CharField(max_length=255, blank=True)  # Optional: Store original filename
+    nom_original = models.CharField(max_length=255, blank=True)
+    taille = models.BigIntegerField(null=True, blank=True)
+    date_upload = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return self.nom or self.fichier.name
+        return self.nom_original or self.nom or self.fichier.name
 
 class CourrierEntrant(models.Model):
     numero_enregistrement = models.CharField(max_length=50)

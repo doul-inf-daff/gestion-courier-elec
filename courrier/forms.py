@@ -1,12 +1,25 @@
+
 from django import forms
 from .models import CourrierEntrant, CourrierSortant, TypeCourrier
 
+class MultipleFileInput(forms.ClearableFileInput):
+    allow_multiple_selected = True
+
+class MultipleFileField(forms.FileField):
+    def __init__(self, *args, **kwargs):
+        kwargs.setdefault("widget", MultipleFileInput())
+        super().__init__(*args, **kwargs)
+
+    def clean(self, data, initial=None):
+        single_file_clean = super().clean
+        if isinstance(data, (list, tuple)):
+            result = [single_file_clean(d, initial) for d in data]
+        else:
+            result = single_file_clean(data, initial)
+        return result
+
 class CourrierEntrantForm(forms.ModelForm):
-    files = forms.FileField(
-        widget=forms.ClearableFileInput(attrs={
-            'class': 'form-control-file',
-            'multiple': True
-        }),
+    files = MultipleFileField(
         required=False,
         help_text='Sélectionnez un ou plusieurs fichiers'
     )
@@ -41,12 +54,15 @@ class CourrierEntrantForm(forms.ModelForm):
             'reference_anterieure': forms.TextInput(attrs={'class': 'form-control'}),
         }
 
-class CourrierSortantForm(forms.ModelForm):
-    files = forms.FileField(
-        widget=forms.ClearableFileInput(attrs={
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['files'].widget.attrs.update({
             'class': 'form-control-file',
             'multiple': True
-        }),
+        })
+
+class CourrierSortantForm(forms.ModelForm):
+    files = MultipleFileField(
         required=False,
         help_text='Sélectionnez un ou plusieurs fichiers'
     )
@@ -74,3 +90,10 @@ class CourrierSortantForm(forms.ModelForm):
             ]),
             'reference_anterieure': forms.TextInput(attrs={'class': 'form-control'}),
         }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['files'].widget.attrs.update({
+            'class': 'form-control-file',
+            'multiple': True
+        })
