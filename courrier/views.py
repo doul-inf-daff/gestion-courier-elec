@@ -28,7 +28,7 @@ def courrier_sortant_detail(request, pk):
 @login_required
 def courrier_entrant_create(request):
     if request.method == 'POST':
-        form = CourrierEntrantForm(request.POST)
+        form = CourrierEntrantForm(request.POST, request.FILES)
         if form.is_valid():
             courrier = form.save(commit=False)
             courrier.cree_par = request.user
@@ -43,7 +43,7 @@ def courrier_entrant_create(request):
 def courrier_entrant_update(request, pk):
     courrier = get_object_or_404(CourrierEntrant, pk=pk)
     if request.method == 'POST':
-        form = CourrierEntrantForm(request.POST, instance=courrier)
+        form = CourrierEntrantForm(request.POST, request.FILES, instance=courrier)
         if form.is_valid():
             form.save()
             messages.success(request, 'Courrier entrant mis à jour avec succès!')
@@ -59,7 +59,7 @@ def courrier_entrant_update(request, pk):
 @login_required
 def courrier_sortant_create(request):
     if request.method == 'POST':
-        form = CourrierSortantForm(request.POST)
+        form = CourrierSortantForm(request.POST, request.FILES)
         if form.is_valid():
             courrier = form.save(commit=False)
             courrier.cree_par = request.user
@@ -74,7 +74,7 @@ def courrier_sortant_create(request):
 def courrier_sortant_update(request, pk):
     courrier = get_object_or_404(CourrierSortant, pk=pk)
     if request.method == 'POST':
-        form = CourrierSortantForm(request.POST, instance=courrier)
+        form = CourrierSortantForm(request.POST, request.FILES, instance=courrier)
         if form.is_valid():
             form.save()
             messages.success(request, 'Courrier sortant mis à jour avec succès!')

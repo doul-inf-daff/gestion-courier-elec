@@ -1,4 +1,3 @@
-
 from django import forms
 from .models import CourrierEntrant, CourrierSortant, TypeCourrier
 
@@ -32,7 +31,7 @@ class CourrierEntrantForm(forms.ModelForm):
                 ('Urgente', 'Urgente'),
             ]),
             'reference_anterieure': forms.TextInput(attrs={'class': 'form-control'}),
-            'pieces_jointes': forms.TextInput(attrs={'class': 'form-control'}),
+            'pieces_jointes': forms.FileInput(attrs={'class': 'form-control', 'accept': '.pdf,.doc,.docx,.jpg,.jpeg,.png'}),
         }
 
 class CourrierSortantForm(forms.ModelForm):
@@ -58,5 +57,5 @@ class CourrierSortantForm(forms.ModelForm):
                 ('Archivé', 'Archivé'),
             ]),
             'reference_anterieure': forms.TextInput(attrs={'class': 'form-control'}),
-            'pieces_jointes': forms.TextInput(attrs={'class': 'form-control'}),
+            'pieces_jointes': forms.FileInput(attrs={'class': 'form-control', 'accept': '.pdf,.doc,.docx,.jpg,.jpeg,.png'}),
         }
