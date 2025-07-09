@@ -46,9 +46,9 @@
                     </span>
                 </td>
                 <td>
-                    <div style="display: flex; gap: 0.5rem;">
-                        <a href="{% url 'courrier:courrier_entrant_detail' courrier.pk %}" style="background: #17a2b8; color: white; padding: 0.3rem 0.6rem; border-radius: 4px; text-decoration: none; font-size: 0.8rem;">👁️ Voir</a>
-                        <a href="{% url 'courrier:courrier_entrant_update' courrier.pk %}" style="background: #ffc107; color: #212529; padding: 0.3rem 0.6rem; border-radius: 4px; text-decoration: none; font-size: 0.8rem;">✏️ Modifier</a>
+                    <div class="action-buttons">
+                        <a href="{% url 'courrier:courrier_entrant_detail' courrier.pk %}" class="action-btn" style="background: #17a2b8; color: white;">👁️ Voir</a>
+                        <a href="{% url 'courrier:courrier_entrant_update' courrier.pk %}" class="action-btn" style="background: #ffc107; color: #212529;">✏️ Modifier</a>
                     </div>
                 </td>
             </tr>
