@@ -37,7 +37,7 @@ def courrier_sortant_detail(request, pk):
     courrier = get_object_or_404(CourrierSortant, pk=pk)
     return render(request, 'courrier/courrier_sortant_detail.html', {'courrier': courrier})
 
-@login_required
+#@login_required
 def courrier_entrant_create(request):
     if request.method == 'POST':
         form = CourrierEntrantForm(request.POST, request.FILES)
@@ -48,15 +48,15 @@ def courrier_entrant_create(request):
             
             # Handle multiple file uploads
             files = request.FILES.getlist('files')
-            handle_multiple_files(files, courrier)
+            handle_multiple_files(uploads, courrier)
             
-            messages.success(request, 'Courrier entrant créé avec succès!')
+            messages.success(request, 'Courrier entrant avec avec succès!')
             return redirect('courrier:courrier_entrant_detail', pk=courrier.pk)
     else:
         form = CourrierEntrantForm()
     return render(request, 'courrier/courrier_entrant_form.html', {'form': form, 'action': 'Créer'})
 
-@login_required
+#@login_required
 def courrier_entrant_update(request, pk):
     courrier = get_object_or_404(CourrierEntrant, pk=pk)
     if request.method == 'POST':
@@ -72,13 +72,12 @@ def courrier_entrant_update(request, pk):
             return redirect('courrier:courrier_entrant_detail', pk=courrier.pk)
     else:
         form = CourrierEntrantForm(instance=courrier)
-    return render(request, 'courrier/courrier_entrant_form.html', {
         'form': form, 
         'courrier': courrier, 
         'action': 'Modifier'
     })
 
-@login_required
+#@login_required
 def courrier_sortant_create(request):
     if request.method == 'POST':
         form = CourrierSortantForm(request.POST, request.FILES)
@@ -97,7 +96,7 @@ def courrier_sortant_create(request):
         form = CourrierSortantForm()
     return render(request, 'courrier/courrier_sortant_form.html', {'form': form, 'action': 'Créer'})
 
-@login_required
+#@login_required
 def courrier_sortant_update(request, pk):
     courrier = get_object_or_404(CourrierSortant, pk=pk)
     if request.method == 'POST':
